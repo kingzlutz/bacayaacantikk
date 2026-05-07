@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>💕 Sertifikat Spesial | Untuk Kamu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* mencegah teks terblok aksen klik, tapi tetap nyaman */
+        }
+
+        body {
+            background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Quicksand', sans-serif;
+            padding: 20px;
+        }
+
+        /* Container utama seperti kartu */
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 64px 48px 64px 48px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.2), 0 0 0 12px rgba(255, 215, 215, 0.6);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        /* area foto galeri / gambar yang akan di slider / love */
+        .gallery-area {
+            background: #fff5f0;
+            margin: 20px 20px 0 20px;
+            border-radius: 48px;
+            padding: 16px 12px;
+            box-shadow: inset 0 0 0 2px white, 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        .love-trigger {
+            cursor: pointer;
+            display: inline-block;
+            background: #ff4d6d;
+            padding: 12px 28px;
+            border-radius: 100px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 0 #a11d3a;
+            transition: 0.07s linear;
+            margin-bottom: 20px;
+            font-family: inherit;
+            border: none;
+        }
+
+        .love-trigger:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #a11d3a;
+        }
+
+        /* tempat gambar sliding */
+        .slider-container {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            background: #ffe7db;
+            aspect-ratio: 1 / 1;
+            margin: 10px 0 8px 0;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-images {
+            display: flex;
+            transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 28px;
+        }
+
+        /* navigasi dot */
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 5px 8px;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #f4a2b0;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dot.active {
+            background: #ff2e5c;
+            width: 28px;
+            border-radius: 12px;
+        }
+
+        /* teks utama */
+        .main-text {
+            margin: 10px 20px 12px;
+        }
+
+        .hai-kamu {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d43156, #ff8c42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .sub {
+            font-size: 1rem;
+            background: #ffecf0;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            color: #c41e3a;
+            font-weight: 600;
+        }
+
+        .message-box {
+            background: #fef5e8;
+            margin: 12px 20px;
+            padding: 18px 12px;
+            border-radius: 40px;
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .sertifikat {
+            background: #fff7e9;
+            border: 2px dashed #ff8a9f;
+            margin: 15px 20px;
+            padding: 20px 12px;
+            border-radius: 48px;
+            transition: 0.2s;
+        }
+
+        .sertifikat h3 {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #b23c4c;
+        }
+
+        .sertifikat p {
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .nama-penerima {
+            font-size: 2rem;
+            font-weight: 800;
+            background: #ffd966;
+            display: inline-block;
+            padding: 4px 28px;
+            border-radius: 60px;
+            margin: 12px 0;
+            color: #9b2e42;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 12px;
+            color: #a54e62;
+        }
+
+        button, .love-trigger, .dot {
+            cursor: pointer;
+        }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); text-shadow: 0 0 8px pink;}
+            100% { transform: scale(1); }
+        }
+
+        .celebrate {
+            animation: gentlePulse 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="appRoot">
+    <div class="gallery-area">
+        <!-- LOVE trigger yang bisa disentuh -->
+        <div style="display: flex; justify-content: center;">
+            <div class="love-trigger" id="loveBtn">❤️ Sentuh LOVEnya! ❤️</div>
+        </div>
+
+        <!-- Slider gambar (foto-foto yang diminta) -->
+        <div class="slider-container">
+            <div class="slider-images" id="sliderImages">
+                <!-- foto akan diisi oleh javascript dengan link yang diberikan -->
+            </div>
+        </div>
+        <div class="dots" id="dotsContainer"></div>
+        <div class="sub">⋆｡°✩ setiap slide punya cerita manis ✩°｡⋆</div>
+    </div>
+
+    <div class="main-text">
+        <div class="hai-kamu">Hai kamu!</div>
+        <div style="font-size: 1rem; margin-top: 6px;">Tunggu dulu ya..  ➕  Sentuh LOVEnya!</div>
+    </div>
+
+    <div class="message-box" id="hiddenMessage" style="display: none;">
+        <div style="font-weight: bold; font-size: 1.3rem;">✨ Alooo Kamuuu ✨</div>
+        <div style="margin-top: 8px;">Aku Ada Penghargaan <br> buat Kamuuuuu 🤏</div>
+        <div style="margin-top: 6px; font-size: 0.9rem;">Real, no fake</div>
+    </div>
+
+    <div class="sertifikat" id="sertifikatBox" style="display: none;">
+        <h3>🎀 SERTIFIKAT 🎀</h3>
+        <p>Orang paling spesial dalam hidupku ᯓᡣ𐭩</p>
+        <div style="border-top: 2px solid #ffb7c5; width: 60px; margin: 8px auto;"></div>
+        <p>Sertifikat ini menyatakan bahwa</p>
+        <div class="nama-penerima" id="namaPenerima">KAMU</div>
+        <p>Telah berhasil meluluhkan hatiku yang kecil ini <br> karena pesona dan sifatmu yang luar biasa 𖹭.ᐟ</p>
+        <div style="font-size: 0.8rem; margin-top: 12px;">⭐ bismillah, valid selamanya ⭐</div>
+    </div>
+    <div class="footer-note">💌 untuk seseorang yang paling membekas di hati 💌</div>
+</div>
+
+<script>
+    // Daftar foto dari catbox (semua URL sesuai permintaan)
+    const imageUrls = [
+        "https://files.catbox.moe/1a7v7o.jpg",
+        "https://files.catbox.moe/nmk1uc.jpg",
+        "https://files.catbox.moe/o20eai.jpeg",
+        "https://files.catbox.moe/050hb9.jpg",
+        "https://files.catbox.moe/n8067q.jpg",
+        "https://files.catbox.moe/twl3yu.jpg",
+        "https://files.catbox.moe/l9gq7q.jpg",
+        "https://files.catbox.moe/9hv6lh.jpg",
+        "https://files.catbox.moe/nc30aj.jpg",
+        "https://files.catbox.moe/l51ynz.jpg",
+        "https://files.catbox.moe/050hb9.jpg",      // duplicate 050hb9
+        "https://files.catbox.moe/u1e3j0.jpg",
+        "https://files.catbox.moe/an81z0.jpg",
+        "https://files.catbox.moe/hf2yv4.jpg",
+        "https://files.catbox.moe/y1u90d.jpg",
+        "https://files.catbox.moe/e30hol.jpg",
+        "https://files.catbox.moe/rpdv3i.jpg",
+        "https://files.catbox.moe/n0aj8v.jpg",
+        "https://files.catbox.moe/1b1sjn.jpg",
+        "https://files.catbox.moe/jppldp.jpg",
+        "https://files.catbox.moe/ll41in.jpg"
+    ];
+
+    // state
+    let currentIndex = 0;
+    let slidesRendered = false;
+    let sliderImagesDiv = document.getElementById('sliderImages');
+    let dotsContainer = document.getElementById('dotsContainer');
+    let loveBtn = document.getElementById('loveBtn');
+    let hiddenMsgDiv = document.getElementById('hiddenMessage');
+    let sertifikatDiv = document.getElementById('sertifikatBox');
+    let touchCount = 0;        // untuk sentuhan love (efek)
+    let isRevealed = false;     // apakah sudah muncul penghargaan + sertifikat
+
+    // Inisialisasi slider dengan semua gambar
+    function buildSlider() {
+        sliderImagesDiv.innerHTML = '';
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < imageUrls.length; i++) {
+            const slideDiv = document.createElement('div');
+            slideDiv.className = 'slide';
+            const img = document.createElement('img');
+            img.src = imageUrls[i];
+            img.alt = `Foto manis ${i+1}`;
+            img.loading = "lazy";
+            // kalau ada error loading gambar, tetap tampilkan placeholder biar gak broken
+            img.onerror = function() {
+                this.src = 'https://placehold.co/600x600/ffe0e5/ff6f91?text=💕';
+            };
+            slideDiv.appendChild(img);
+            sliderImagesDiv.appendChild(slideDiv);
+
+            // buat dot
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.setAttribute('data-index', i);
+            dot.addEventListener('click', (function(idx) {
+                return function() { goToSlide(idx); };
+            })(i));
+            dotsContainer.appendChild(dot);
+        }
+        updateSliderPosition();
+    }
+
+    function updateSliderPosition() {
+        if (!sliderImagesDiv) return;
+        const shift = -currentIndex * 100;
+        sliderImagesDiv.style.transform = `translateX(${shift}%)`;
+        // update dot active
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, idx) => {
+            if (idx === currentIndex) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= imageUrls.length) index = imageUrls.length - 1;
+        currentIndex = index;
+        updateSliderPosition();
+    }
+
+    function nextSlide() {
+        let newIdx = currentIndex + 1;
+        if (newIdx >= imageUrls.length) newIdx = 0;
+        goToSlide(newIdx);
+    }
+
+    // auto slide setiap 5 detik (opsional, tapi biar hidup)
+    let autoInterval;
+    function startAutoSlide() {
+        if (autoInterval) clearInterval(autoInterval);
+        autoInterval = setInterval(() => {
+            nextSlide();
+        }, 4500);
+    }
+    function stopAutoSlide() { if (autoInterval) clearInterval(autoInterval); }
+
+    // Fungsi utama ketika LOVE disentuh (efek seperti website referensi: sentuh love lalu muncul pesan & sertifikat)
+    function handleLoveTouch() {
+        // efek sentuhan + animasi
+        loveBtn.classList.add('celebrate');
+        setTimeout(() => loveBtn.classList.remove('celebrate'), 400);
+        
+        // Sentuhan ke sekian kalipun (konsisten hanya muncul sekali semua konten)
+        if (!isRevealed) {
+            isRevealed = true;
+            // Tampilkan message box (Alooo Kamuuu dan penghargaan)
+            hiddenMsgDiv.style.display = 'block';
+            // tambahkan efek slide ke bawah smooth
+            hiddenMsgDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // setelah 0.4 detik tampilkan sertifikat biar dramatis
+            setTimeout(() => {
+                sertifikatDiv.style.display = 'block';
+                // efek heartbeat sedikit
+                sertifikatDiv.classList.add('celebrate');
+                setTimeout(() => sertifikatDiv.classList.remove('celebrate'), 600);
+                // Tampilkan teks "KAMU" bisa diganti dengan nama (opsional)
+                // biar mirip seperti website referensi, tapi kita bisa biarkan KAMU
+                const penerimaSpan = document.getElementById('namaPenerima');
+                // supaya lebih personal, kita bisa set "KAMU ✨" tapi tetap sama
+                penerimaSpan.innerText = 'KAMU';
+                // bonus: perubahan kecil pada love button biar tidak bisa dispam berulang
+                loveBtn.innerText = '❤️ TERIMA KASIH SAYANG ❤️';
+                loveBtn.style.background = '#ff7795';
+                loveBtn.style.transform = 'scale(0.98)';
+                setTimeout(() => { loveBtn.style.transform = ''; }, 200);
+            }, 280);
+        } else {
+            // sudah muncul, kasih efek kecil dan geser ke sertifikat
+            sertifikatDiv.classList.add('celebrate');
+            setTimeout(() => sertifikatDiv.classList.remove('celebrate'), 400);
+            sertifikatDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    // Mengatur interaksi slider juga bisa di-swipe (touch untuk mobile) 
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function handleTouchStart(e) {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoSlide(); // hentikan auto saat user swipe
+    }
+
+    function handleTouchEnd(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        const diffX = touchEndX - touchStartX;
+        if (Math.abs(diffX) > 40) {
+            if (diffX > 0) {
+                // swipe kanan -> prev slide
+                let newIdx = currentIndex - 1;
+                if (newIdx < 0) newIdx = imageUrls.length - 1;
+                goToSlide(newIdx);
+            } else {
+                // swipe kiri -> next slide
+                let newIdx = currentIndex + 1;
+                if (newIdx >= imageUrls.length) newIdx = 0;
+                goToSlide(newIdx);
+            }
+        }
+        // restart auto slide
+        startAutoSlide();
+    }
+
+    // juga tambahkan event tombol love, dan drag mouse agar nyaman di desktop/klik
+    function initSliderEvents() {
+        const container = document.querySelector('.slider-container');
+        if (container) {
+            container.addEventListener('touchstart', handleTouchStart, {passive: true});
+            container.addEventListener('touchend', handleTouchEnd);
+            // untuk mouse drag sederhana (desktop)
+            let mouseDown = false, startX = 0;
+            container.addEventListener('mousedown', (e) => {
+                mouseDown = true;
+                startX = e.clientX;
+                stopAutoSlide();
+                e.preventDefault();
+            });
+            window.addEventListener('mouseup', (e) => {
+                if (!mouseDown) return;
+                mouseDown = false;
+                const endX = e.clientX;
+                const diff = endX - startX;
+                if (Math.abs(diff) > 30) {
+                    if (diff > 0) {
+                        let newIdx = currentIndex - 1;
+                        if (newIdx < 0) newIdx = imageUrls.length - 1;
+                        goToSlide(newIdx);
+                    } else {
+                        let newIdx = currentIndex + 1;
+                        if (newIdx >= imageUrls.length) newIdx = 0;
+                        goToSlide(newIdx);
+                    }
+                }
+                startAutoSlide();
+            });
+            container.addEventListener('dragstart', (e) => e.preventDefault());
+        }
+    }
+
+    // Fungsi untuk mengganti nama sesuai teks "KAMU" bisa di klik edit (optional)
+    // karena referensi web maukasih ada sentuhan love dan penghargaan, kita lengkapi juga ada tambahan sentuhan ke sertifikat
+    // agar lebih mirip dengan link https://htmlku.com/maukasih/play/ (yang menyembunyikan konten hingga sentuh love)
+    // dan semua fotonya sesuai permintaan.
+    
+    // juga jaga agar loading gambar tetap rapi
+
+    // setelah semua siap
+    window.addEventListener('DOMContentLoaded', () => {
+        buildSlider();
+        initSliderEvents();
+        startAutoSlide();
+
+        // tambahkan event love
+        loveBtn.addEventListener('click', handleLoveTouch);
+        // pastikan jika isRevealed false, sertifikat dan message masih hidden
+        hiddenMsgDiv.style.display = 'none';
+        sertifikatDiv.style.display = 'none';
+
+        // Untuk keperluan sentuhan awal, website referensi menampilkan "Hai kamu! Tunggu dulu ya.. Sentuh LOVEnya!"
+        // sudah sesuai dengan tampilan
+        
+        // tambahan interaksi manis: jika slide gambar diklik bisa next, optional
+        const sliderContainerImg = document.querySelector('.slider-container');
+        if (sliderContainerImg) {
+            sliderContainerImg.addEventListener('click', (e) => {
+                if(e.target.closest('.slide img')) {
+                    nextSlide();
+                }
+            });
+        }
+    });
+
+    // jika ada resize tidak mengganggu
+    window.addEventListener('resize', () => {
+        updateSliderPosition();
+    });
+</script>
+</body>
+</html>
